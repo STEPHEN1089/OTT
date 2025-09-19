@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Watchlist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/search.css" />
+</head>
+<body class="bg-black text-white">
+
+  <!-- 🔝 Navbar -->
+  <nav class="navbar fixed top-0 left-0 w-full z-50 flex items-center justify-between bg-black/80 px-6 py-3">
+    <a href="index.html">
+      <img src="img/logo.png" class="logo h-10" alt="Netflix Logo">
+    </a>
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="hover:text-red-600">Home</a>
+      <a href="index.html#moviesSection" class="hover:text-red-600">Movies</a>
+      <a href="index.html#showsSection" class="hover:text-red-600">TV Shows</a>
+      <a href="watchlist.html" class="relative hover:text-red-600">
+        My List
+        <span class="watchlist-count absolute -top-2 -right-4 bg-red-600 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- 🎬 My List -->
+  <main class="container mx-auto px-6 py-20">
+    <h1 class="mb-6 text-3xl font-bold text-red-600">My Watchlist</h1>
+    <div id="watchlistGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    <div id="emptyMessage" class="text-center hidden">
+      <h4 class="text-gray-400">No items in your list yet.</h4>
+      <p class="text-gray-500">
+        Browse and click <span class="text-red-600">"Add to My List"</span> to save titles here.
+      </p>
+    </div>
+  </main>
+
+  <!-- ✅ Scripts -->
+  <script src="js/movies.js"></script>
+  <script src="js/Tv shows.js"></script>
+  <script src="js/watchlist.js"></script>
+  <script>
+    function renderWatchlist() {
+      const list = getWatchlist();
+      const container = document.getElementById("watchlistGrid");
+      const emptyMessage = document.getElementById("emptyMessage");
+
+      if (list.length === 0) {
+        container.innerHTML = "";
+        emptyMessage.classList.remove("hidden");
+        return;
+      }
+      emptyMessage.classList.add("hidden");
+
+      const allItems = [...movies, ...shows];
+      const itemsInList = allItems.filter(item => list.includes(item.id));
+
+      container.innerHTML = itemsInList.map(item => `
+        <div class="bg-[#1f1f1f] rounded-lg overflow-hidden shadow-lg">
+          <img src="${item.image}" alt="${item.title}" class="w-full h-64 object-cover"/>
+          <div class="p-4">
+            <h5 class="text-lg font-bold">${item.title}</h5>
+            <p class="text-sm text-gray-400">${item.genre.join(", ")} | ${item.year}</p>
+            <button class="btn-red mt-2" onclick="toggleList(${item.id}); renderWatchlist();">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateWatchlistCount();
+      renderWatchlist();
+    });
+  </script>
+</body>
+</html>

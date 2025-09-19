@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Sign in Page</title>
+  <link rel="stylesheet" href="css/signup.css">
+  <script>
+    function signIn() {
+      // get values
+      let firstName = document.getElementById("firstName").value.trim();
+      let lastName = document.getElementById("lastName").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      // basic validation
+      if (firstName === "" || lastName === "") {
+        alert("First Name and Last Name are required!");
+        return;
+      }
+      if (!email.includes("@")) {
+        alert("Please enter a valid email address.");
+        return;
+      }
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters long.");
+        return;
+      }
+
+      // if all good
+      alert("✅ Sign In successful!");
+      // redirect to index.html
+      window.location.href = "index.html";
+    }
+  </script>
+</head>
+<body>
+  <div class="logo">
+    <img src="img/logo 1.png" alt="">
+  </div>
+
+  <div class="container">
+    <h1>Sign Up</h1>
+    <div class="form">
+      <input type="text" id="firstName" placeholder="First Name">
+      <input type="text" id="lastName" placeholder="Last Name">
+      <input type="text" id="email" placeholder="Email or phone number">
+      <input type="password" id="password" placeholder="Password">
+
+    <input type="submit" value="Sign In" onclick="signIn()">
+
+      <br>
+      <input type="checkbox" id="rememberMe">
+      <label for="rememberMe">Remember me</label>
+      <a href="#">Need help?</a>
+    </div>
+    <div class="content">
+      <h2>New to Netflix? <a href="#">Sign up now.</a></h2><br>
+      <h2>This page is protected by Google reCAPTCHA to ensure you're not a bot. Learn more.</h2>
+    </div>
+  </div>
+</body>
+</html>
